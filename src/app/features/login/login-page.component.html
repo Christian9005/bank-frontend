@@ -1,0 +1,38 @@
+<section class="login-page">
+  <form class="login-card" (ngSubmit)="login()">
+    <h1>BANCO</h1>
+    <h2>Iniciar sesión</h2>
+
+    @if (error()) {
+      <p class="error">{{ error() }}</p>
+    }
+
+    <label>
+      Identificación
+      <input
+        class="input"
+        type="text"
+        [ngModel]="form().identification"
+        (ngModelChange)="updateForm('identification', $event)"
+        name="identification"
+        required
+      />
+    </label>
+
+    <label>
+      Contraseña
+      <input
+        class="input"
+        type="password"
+        [ngModel]="form().password"
+        (ngModelChange)="updateForm('password', $event)"
+        name="password"
+        required
+      />
+    </label>
+
+    <button class="button" type="submit" [disabled]="loading()">
+      {{ loading() ? 'Ingresando...' : 'Ingresar' }}
+    </button>
+  </form>
+</section>

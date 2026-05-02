@@ -1,0 +1,174 @@
+<section class="customers-page">
+  <div class="page-header">
+    <h2 class="page-title">Clientes</h2>
+
+    <button class="button" type="button" (click)="openCreateForm()">
+      Nuevo
+    </button>
+  </div>
+
+  <div class="toolbar">
+    <input
+      class="input search"
+      type="search"
+      placeholder="Buscar"
+      [ngModel]="search()"
+      (ngModelChange)="search.set($event)"
+    />
+  </div>
+
+  @if (error()) {
+    <p class="message error">{{ error() }}</p>
+  }
+
+  @if (showForm()) {
+    <form class="form" (ngSubmit)="saveCustomer()">
+      <div class="form-header">
+        <h3>{{ editingCustomer() ? 'Editar cliente' : 'Nuevo cliente' }}</h3>
+        <button class="text-button" type="button" (click)="closeForm()">Cerrar</button>
+      </div>
+
+      <div class="form-grid">
+        <label>
+          Nombre
+          <input
+            class="input"
+            type="text"
+            [ngModel]="form().name"
+            (ngModelChange)="updateForm('name', $event)"
+            name="name"
+            required
+          />
+        </label>
+
+        <label>
+          Identificación
+          <input
+            class="input"
+            type="text"
+            [ngModel]="form().identification"
+            (ngModelChange)="updateForm('identification', $event)"
+            name="identification"
+            required
+            [disabled]="!!editingCustomer()"
+          />
+        </label>
+
+        <label>
+          Género
+          <input
+            class="input"
+            type="text"
+            [ngModel]="form().gender"
+            (ngModelChange)="updateForm('gender', $event)"
+            name="gender"
+          />
+        </label>
+
+        <label>
+          Edad
+          <input
+            class="input"
+            type="number"
+            min="0"
+            [ngModel]="form().age"
+            (ngModelChange)="updateForm('age', +$event)"
+            name="age"
+          />
+        </label>
+
+        <label>
+          Dirección
+          <input
+            class="input"
+            type="text"
+            [ngModel]="form().address"
+            (ngModelChange)="updateForm('address', $event)"
+            name="address"
+          />
+        </label>
+
+        <label>
+          Teléfono
+          <input
+            class="input"
+            type="text"
+            [ngModel]="form().phone"
+            (ngModelChange)="updateForm('phone', $event)"
+            name="phone"
+          />
+        </label>
+
+        <label>
+          Contraseña
+          <input
+            class="input"
+            type="password"
+            [ngModel]="form().password"
+            (ngModelChange)="updateForm('password', $event)"
+            name="password"
+            [required]="!editingCustomer()"
+          />
+        </label>
+
+        <label class="checkbox">
+          <input
+            type="checkbox"
+            [ngModel]="form().active"
+            (ngModelChange)="updateForm('active', $event)"
+            name="active"
+          />
+          Activo
+        </label>
+      </div>
+
+      <div class="form-actions">
+        <button class="button secondary" type="button" (click)="closeForm()">Cancelar</button>
+        <button class="button" type="submit">Guardar</button>
+      </div>
+    </form>
+  }
+
+  <table class="table">
+    <thead>
+    <tr>
+      <th>Nombre</th>
+      <th>Identificación</th>
+      <th>Teléfono</th>
+      <th>Dirección</th>
+      <th>Estado</th>
+      <th class="actions-column">Acciones</th>
+    </tr>
+    </thead>
+
+    <tbody>
+      @if (loading()) {
+        <tr>
+          <td colspan="6">Cargando clientes...</td>
+        </tr>
+      } @else {
+        @for (customer of filteredCustomers(); track customer.id) {
+          <tr>
+            <td>{{ customer.name }}</td>
+            <td>{{ customer.identification }}</td>
+            <td>{{ customer.phone || '-' }}</td>
+            <td>{{ customer.address || '-' }}</td>
+            <td>{{ customer.active ? 'Activo' : 'Inactivo' }}</td>
+            <td class="actions">
+              <button type="button" class="text-button" (click)="openEditForm(customer)">
+                Editar
+              </button>
+              <button type="button" class="text-button danger" (click)="deleteCustomer(customer)">
+                Eliminar
+              </button>
+            </td>
+          </tr>
+        } @empty {
+          <tr>
+            <td colspan="6">No hay clientes registrados.</td>
+          </tr>
+        }
+      }
+    </tbody>
+  </table>
+</section>

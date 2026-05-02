@@ -1,1 +1,105 @@
-/* You can add global styles to this file, and also import other style files */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: TwitterChirp, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  color: #202020;
+  background: #fff;
+}
+
+.topbar {
+  height: 68px;
+  display: flex;
+  align-items: center;
+  padding: 0 14px;
+  border-bottom: 1px solid #ddd;
+}
+
+.topbar h1 {
+  margin: 0;
+  color: #173f82;
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+
+.shell {
+  display: grid;
+  grid-template-columns: 190px 1fr;
+  min-height: calc(100vh - 68px);
+}
+
+.sidebar {
+  border-right: 1px solid #e5e5e5;
+}
+
+.sidebar a {
+  display: block;
+  padding: 14px 28px;
+  border-bottom: 1px solid #ededed;
+  color: #222;
+  text-decoration: none;
+  font-size: 14px;
+}
+
+.sidebar a.active,
+.sidebar a:hover {
+  background: #fafafa;
+  color: #173f82;
+}
+
+.content {
+  padding: 24px 36px;
+}
+
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.page-title {
+  margin: 0;
+  font-size: 30px;
+  font-weight: 600;
+}
+
+.input {
+  height: 36px;
+  border: 1px solid #e2e2e2;
+  padding: 0 10px;
+  font: inherit;
+}
+
+.button {
+  height: 36px;
+  min-width: 148px;
+  border: 0;
+  background: #ffd900;
+  color: #333;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  border: 1px solid #e5e5e5;
+}
+
+.table th,
+.table td {
+  height: 56px;
+  padding: 0 12px;
+  border-bottom: 1px solid #ededed;
+  text-align: left;
+  font-size: 14px;
+}
+
+.table th {
+  background: #fafafa;
+  font-weight: 600;
+}

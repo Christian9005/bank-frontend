@@ -1,0 +1,133 @@
+<section class="reports-page">
+  <div class="page-header">
+    <h2 class="page-title">Reportes</h2>
+
+    <button class="button" type="button" (click)="downloadPdf()" [disabled]="!report()">
+      PDF
+    </button>
+  </div>
+
+  <form class="filters" (ngSubmit)="searchReport()">
+    <label>
+      Cliente
+      <select
+        class="input"
+        [ngModel]="filters().customerId"
+        (ngModelChange)="updateFilter('customerId', +$event)"
+        name="customerId"
+        required
+      >
+        <option [ngValue]="0">Seleccionar cliente</option>
+
+        @for (customer of customers(); track customer.id) {
+          <option [ngValue]="customer.id">
+            {{ customer.name }} - {{ customer.identification }}
+          </option>
+        }
+      </select>
+    </label>
+
+    <label>
+      Fecha inicio
+      <input
+        class="input"
+        type="date"
+        [ngModel]="filters().startDate"
+        (ngModelChange)="updateFilter('startDate', $event)"
+        name="startDate"
+        required
+      />
+    </label>
+
+    <label>
+      Fecha fin
+      <input
+        class="input"
+        type="date"
+        [ngModel]="filters().endDate"
+        (ngModelChange)="updateFilter('endDate', $event)"
+        name="endDate"
+        required
+      />
+    </label>
+
+    <button class="button" type="submit">
+      Buscar
+    </button>
+  </form>
+
+  @if (error()) {
+    <p class="message error">{{ error() }}</p>
+  }
+
+  @if (loading()) {
+    <p class="message">Generando reporte...</p>
+  }
+
+  @if (report(); as statement) {
+    <section class="summary">
+      <div>
+        <span>Cliente</span>
+        <strong>{{ statement.customerName }}</strong>
+      </div>
+
+      <div>
+        <span>Total créditos</span>
+        <strong>{{ statement.totalCredits }}</strong>
+      </div>
+
+      <div>
+        <span>Total débitos</span>
+        <strong>{{ statement.totalDebits }}</strong>
+      </div>
+    </section>
+
+    @for (account of statement.accounts; track account.accountNumber) {
+      <section class="account-block">
+        <div class="account-header">
+          <div>
+            <h3>{{ account.accountNumber }}</h3>
+            <p>{{ account.accountType === 'SAVINGS' ? 'Ahorros' : 'Corriente' }}</p>
+          </div>
+
+          <div class="account-meta">
+            <span>Saldo inicial</span>
+            <strong>{{ account.initialBalance }}</strong>
+          </div>
+        </div>
+
+        <table class="table">
+          <thead>
+          <tr>
+            <th>Fecha</th>
+            <th>Tipo</th>
+            <th>Valor</th>
+            <th>Saldo</th>
+          </tr>
+          </thead>
+
+          <tbody>
+            @for (movement of account.movements; track movement.date + movement.amount + movement.balance) {
+              <tr>
+                <td>{{ formatDate(movement.date) }}</td>
+                <td>
+                  <span class="badge" [class.debit]="movement.type === 'DEBIT'">
+                    {{ movement.type === 'CREDIT' ? 'Crédito' : 'Débito' }}
+                  </span>
+                </td>
+                <td>{{ movement.amount }}</td>
+                <td>{{ movement.balance }}</td>
+              </tr>
+            } @empty {
+              <tr>
+                <td colspan="4">Esta cuenta no tiene movimientos en el rango seleccionado.</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </section>
+    } @empty {
+      <p class="message">El cliente no tiene cuentas registradas.</p>
+    }
+  }
+</section>

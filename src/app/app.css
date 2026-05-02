@@ -1,0 +1,12 @@
+.logout {
+  margin-left: auto;
+  border: 0;
+  background: transparent;
+  color: #173f82;
+  cursor: pointer;
+  font: inherit;
+}
+
+.logout:hover {
+  text-decoration: underline;
+}
